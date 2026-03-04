@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espacio de Repaso - FICDE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ficde-azul-dark: #134252;
+            --ficde-azul-light: #2c5c6e;
+            --ficde-naranja: #e68161;
+            --ficde-naranja-hover: #ff9f85;
+            --tarjeta-bg: #f0f4f5;
+            --input-bg: #e2e8eb;
+            --texto-principal: #0f2d38;
+            --texto-secundario: #4a636e;
+            --verde-exito: #2e7d32;
+            --verde-bg: #c8e6c9;
+            --rojo-error: #c62828;
+            --naranja-bg: #ffe0b2;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--ficde-azul-dark) 0%, #0a252e 100%);
+            min-height: 100vh;
+            color: var(--texto-principal);
+            padding: 20px;
+            background-attachment: fixed;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            border-radius: 16px;
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo-img { height: 50px; width: auto; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)); }
+
+        .module-tag {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .welcome-card {
+            background: var(--tarjeta-bg);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            border-bottom: 6px solid var(--ficde-naranja);
+            margin-bottom: 30px;
+        }
+
+        .welcome-title {
+            color: var(--ficde-azul-dark);
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .fede-avatar-large {
+            width: 140px; height: 140px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            padding: 5px;
+            box-shadow: 0 10px 25px rgba(230, 129, 97, 0.5);
+            cursor: pointer;
+            transition: transform 0.3s;
+            overflow: hidden;
+        }
+
+        .fede-avatar-large:hover { transform: scale(1.1); }
+
+        .fede-avatar-large img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid white;
+        }
+
+        .blocks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .block-card {
+            background: var(--tarjeta-bg);
+            padding: 30px;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            border: 2px solid transparent;
+        }
+
+        .block-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--ficde-naranja);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .block-icon {
+            font-size: 3rem; margin-bottom: 15px;
+            background: rgba(19, 66, 82, 0.1);
+            width: 70px; height: 70px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%; color: var(--ficde-azul-dark);
+        }
+
+        .block-title { color: var(--ficde-azul-dark); font-size: 1.3rem; font-weight: 700; margin-bottom: 10px; }
+
+        .block-desc { color: var(--texto-secundario); font-size: 0.9rem; line-height: 1.5; }
+
+        .activity-screen {
+            display: none;
+            grid-template-columns: 280px 1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .activity-screen.active { display: grid; }
+
+        .tutor-sidebar {
+            background: var(--ficde-azul-light);
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            position: sticky; top: 20px;
+        }
+
+        .tutor-bubble {
+            background: rgba(255,255,255,0.95);
+            padding: 20px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            color: var(--ficde-azul-dark);
+            margin-top: 20px;
+            position: relative;
+            text-align: left;
+        }
+
+        .tutor-bubble::after {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            border-width: 0 10px 10px;
+            border-style: solid;
+            border-color: transparent transparent rgba(255,255,255,0.95);
+            transform: translateX(-50%);
+        }
+
+        .activity-content {
+            background: var(--tarjeta-bg);
+            padding: 40px;
+            border-radius: 16px;
+            min-height: 500px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .act-badge {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .act-title { font-size: 1.8rem; color: var(--ficde-azul-dark); margin: 15px 0; font-weight: 800; }
+
+        .act-instruction { font-size: 1.1rem; color: var(--texto-secundario); margin-bottom: 30px; }
+
+        .student-input {
+            width: 100%;
+            height: 150px;
+            padding: 20px;
+            background: var(--input-bg);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            color: var(--ficde-azul-dark);
+            transition: all 0.3s;
+        }
+
+        .student-input:focus { background: white; border-color: var(--ficde-naranja); outline: none; }
+
+        .fill-input {
+            border: none;
+            border-bottom: 2px solid var(--ficde-naranja);
+            background: transparent;
+            font-weight: 700;
+            color: var(--ficde-azul-dark);
+            text-align: center;
+            width: 150px;
+            font-size: 1.1rem;
+        }
+
+        .btn-action {
+            width: 100%;
+            padding: 18px;
+            margin-top: 30px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            background: linear-gradient(90deg, var(--ficde-naranja), #ff9f85);
+            color: white;
+            box-shadow: 0 6px 20px rgba(230, 129, 97, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .btn-action:hover { transform: translateY(-3px); }
+
+        .btn-back {
+            background: transparent;
+            color: var(--texto-secundario);
+            box-shadow: none;
+            border: 2px solid #ccc;
+            margin-top: 15px;
+        }
+
+        .btn-back:hover { background: #e0e0e0; color: var(--ficde-azul-dark); }
+
+        .traffic-row, .checklist-item {
+            background: white;
+            margin-bottom: 12px;
+            padding: 15px 20px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .traffic-row:hover, .checklist-item:hover { border-color: var(--ficde-naranja); transform: translateX(5px); }
+
+        .traffic-btn {
+            width: 35px; height: 35px;
+            border-radius: 50%; border: 2px solid #ddd;
+            cursor: pointer;
+            opacity: 0.3;
+        }
+
+        .traffic-btn.active { opacity: 1; transform: scale(1.2); border-color: var(--ficde-azul-dark); }
+
+        .bg-green { background: #4CAF50; }
+
+        .bg-yellow { background: #FFC107; }
+
+        .bg-red { background: #f44336; }
+
+        .check-box {
+            width: 24px; height: 24px;
+            border: 2px solid #ccc;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+
+        .checklist-item.selected { border-color: var(--ficde-naranja); background: #fff5f0; }
+
+        .checklist-item.selected .check-box { background: var(--ficde-naranja); border-color: var(--ficde-naranja); color: white; }
+
+        .feedback-area {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 12px;
+            display: none;
+            animation: slideUp 0.4s;
+        }
+
+        .feedback-success { background: var(--verde-bg); color: #1b5e20; border-left: 6px solid var(--verde-exito); }
+
+        .feedback-retry { background: var(--naranja-bg); color: #bf360c; border-left: 6px solid #ef6c00; }
+
+        .feedback-fail { background: #cfd8dc; color: #37474f; border-left: 6px solid #455a64; }
+
+        #musicToggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            color: white;
+            border: none;
+            cursor: pointer;
+            z-index: 100;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .activity-screen { grid-template-columns: 1fr; }
+            .tutor-sidebar { display: flex; align-items: center; gap: 20px; }
+            .fede-avatar-large { width: 80px; height: 80px; }
+            .tutor-bubble::after { display: none; }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- AUDIOS MP3 -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="chill-study-desk-focus-concentration-lofi-451180.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="saludoInicial" preload="auto" src="saludoinicial.mp3"></audio>
+    <audio id="mensaje1Ejercicios" preload="auto" src="mensaje1ejercicios.mp3"></audio>
+    <audio id="mensaje2Ejercicios" preload="auto" src="mensaje2ejercicios.mp3"></audio>
+    <audio id="mensaje3Ejercicios" preload="auto" src="mensaje3ejercicios.mp3"></audio>
+    <audio id="mensaje4Ejercicios" preload="auto" src="mensaje4ejercicios.mp3"></audio>
+    <audio id="respuestaCorrecta" preload="auto" src="respuestacorrecta.mp3"></audio>
+    <audio id="primerError" preload="auto" src="primererror.mp3"></audio>
+    <audio id="segundoError" preload="auto" src="segundoerror.mp3"></audio>
+    <audio id="loLograste" preload="auto" src="lolograste.mp3"></audio>
+
+    <audio id="hoverSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.m4a"></audio>
+    <audio id="clickSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.m4a"></audio>
+    <audio id="successSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/1435/1435-preview.m4a"></audio>
+
+    <button id="musicToggle" onclick="toggleMusic()">🔇</button>
+
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <img src="logo.png" alt="FICDE" class="logo-img" onerror="this.style.display='none'; document.getElementById('altLogo').style.display='block'">
+                <h2 id="altLogo" style="display:none; color:white; font-weight:800;">FICDE</h2>
+            </div>
+            <div class="module-tag">Módulo Derechos Reales </div>
+        </header>
+
+        <div id="selectionScreen">
+            <div class="welcome-card">
+                <div class="fede-avatar-large" onclick="playAudio('saludoInicial')">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <h1 class="welcome-title">Espacio de Repaso Interactivo</h1>
+                <p style="color: var(--texto-secundario); font-size: 1.1rem;">Donde el conocimiento se convierte en acción</p>
+            </div>
+
+            <div class="blocks-grid">
+                <div class="block-card" onclick="startModule('sintesis')">
+                    <div class="block-icon">🧠</div>
+                    <div class="block-title">Síntesis</div>
+                    <div class="block-desc">Conceptos fundamentales de derechos reales, posesión, dominio y garantías reales aplicadas a la gestión inmobiliaria.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('analisis')">
+                    <div class="block-icon">🔍</div>
+                    <div class="block-title">Análisis Crítico</div>
+                    <div class="block-desc">Análisis reflexivo sobre dominio, copropiedad, usufructo y garantías reales aplicadas a situaciones inmobiliarias.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('escenarios')">
+                    <div class="block-icon">🎬</div>
+                    <div class="block-title">Escenarios</div>
+                    <div class="block-desc">Aplicación práctica de dominio, copropiedad, usufructo, servidumbres y garantías reales en situaciones concretas de gestión inmobiliaria.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('practica')">
+                    <div class="block-icon">⚡</div>
+                    <div class="block-title">Práctica</div>
+                    <div class="block-desc">Aplicación operativa de dominio, copropiedad, usufructo y garantías reales en decisiones concretas de gestión inmobiliaria.</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="activityScreen" class="activity-screen">
+            <div class="tutor-sidebar">
+                <div class="fede-avatar-large" style="width: 100px; height: 100px; border-color: var(--ficde-naranja);" onclick="replayTutorMessage()">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <div style="flex:1;">
+                    <h3 style="color:var(--ficde-naranja); margin-bottom:5px;">Tutor Fede</h3>
+                    <div class="tutor-bubble" id="tutorMessage"></div>
+                </div>
+            </div>
+
+            <div class="activity-content" id="activityContainer"></div>
+        </div>
+    </div>
+
+    <script>
+        // ===== GESTIÓN DE AUDIO MP3 =====
+        const audioFiles = {
+            saludoInicial: document.getElementById('saludoInicial'),
+            mensaje1: document.getElementById('mensaje1Ejercicios'),
+            mensaje2: document.getElementById('mensaje2Ejercicios'),
+            mensaje3: document.getElementById('mensaje3Ejercicios'),
+            mensaje4: document.getElementById('mensaje4Ejercicios'),
+            correcto: document.getElementById('respuestaCorrecta'),
+            error1: document.getElementById('primerError'),
+            error2: document.getElementById('segundoError'),
+            lolograste: document.getElementById('loLograste')
+        };
+
+        function playAudio(audioKey) {
+            if (audioFiles[audioKey]) {
+                audioFiles[audioKey].currentTime = 0;
+                audioFiles[audioKey].play().catch(err => console.log('Error al reproducir audio:', err));
+            }
+        }
+
+        const bgMusic = document.getElementById('bgMusic');
+        const clickSoundEl = document.getElementById('clickSound');
+        const successSoundEl = document.getElementById('successSound');
+        const hoverSoundEl = document.getElementById('hoverSound');
+
+        let musicOn = false;
+        let audioUnlocked = false;
+
+        function unlockAudio() {
+            if (audioUnlocked) return;
+            Object.values(audioFiles).forEach(a => {
+                a.volume = 0;
+                const p = a.play();
+                if (p) p.then(() => { a.pause(); a.currentTime = 0; a.volume = 1; }).catch(()=>{});
+            });
+            audioUnlocked = true;
+        }
+
+        document.addEventListener('pointerdown', unlockAudio, { once: true });
+        document.addEventListener('keydown', unlockAudio, { once: true });
+
+        function toggleMusic() {
+            unlockAudio();
+            if (!musicOn) {
+                bgMusic.volume = 0.1;
+                bgMusic.play().catch(() => {});
+                document.getElementById('musicToggle').innerText = '🎵';
+            } else {
+                bgMusic.pause();
+                document.getElementById('musicToggle').innerText = '🔇';
+            }
+            musicOn = !musicOn;
+        }
+
+        function playSound(type) {
+            if (!audioUnlocked) return;
+            try {
+                if (type === 'click') { clickSoundEl.currentTime=0; clickSoundEl.volume=0.8; clickSoundEl.play().catch(()=>{}); }
+                if (type === 'success') { successSoundEl.currentTime=0; successSoundEl.volume=0.8; successSoundEl.play().catch(()=>{}); }
+                if (type === 'hover') { hoverSoundEl.currentTime=0; hoverSoundEl.volume=0.2; hoverSoundEl.play().catch(()=>{}); }
+            } catch (e) {}
+        }
+
+        function wireUiSounds() {
+            document.querySelectorAll('.block-card, .btn-action, .checklist-item, .traffic-row, .fede-avatar-large').forEach(el => {
+                if (el.dataset.sound === '1') return;
+                el.dataset.sound = '1';
+                el.addEventListener('mouseenter', () => playSound('hover'));
+                el.addEventListener('click', () => playSound('click'));
+            });
+        }
+
+        window.addEventListener('load', wireUiSounds);
+
+        // ===== NORMALIZACIÓN DE TEXTO =====
+        function normalizar(txt) {
+            return txt.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        }
+
+        // ===== ACTIVIDADES =====
+        const modules = {
+            sintesis:[
+                {
+                    type: 'text',
+                    badge: 'Derechos reales y su estructura jurídica',
+                    title: 'Diferencia estructural con derechos personales',
+                    instruction: 'Explicá cuál es la diferencia esencial entre un derecho real y un derecho personal, considerando la relación jurídica que cada uno establece.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots =['derech', 'real', 'establec', 'relaci', 'juridic', 'direct', 'person', 'cos', 'personal', 'implic', 'exig', 'prestaci'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    },
+                    tutor: 'Pensá si el vínculo es directo con un bien o si depende del cumplimiento de otra persona.',
+                    explanation: 'El derecho real establece una relación jurídica directa entre persona y cosa, mientras que el derecho personal implica exigir una prestación a otra persona.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Características de los derechos reales',
+                    title: 'Oponibilidad y preferencia',
+                    instruction: 'Describí qué significa que un derecho real sea oponible erga omnes y por qué esto es relevante en operaciones inmobiliarias.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots =['oponibil', 'implic', 'derech', 'real', 'impon', 'frent', 'tercer', 'otorg', 'preferenci', 'protecci', 'juridic', 'titular'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    },
+                    tutor: 'Pensá en qué sucede cuando alguien inscribe un derecho en el Registro.',
+                    explanation: 'La oponibilidad implica que el derecho real se impone frente a terceros, otorgando preferencia y protección jurídica al titular.'
+                },
+                {
+                    type: 'checklist',
+                    badge: 'Elementos de la posesión',
+                    title: 'Requisitos constitutivos',
+                    instruction: 'Seleccioná los elementos necesarios para que exista posesión jurídicamente válida.',
+                    items:[
+                        { text: 'Inscripción registral', correct: false },
+                        { text: 'Animus', correct: true },
+                        { text: 'Título perfecto obligatorio', correct: false },
+                        { text: 'Corpus', correct: true }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Recordá que la posesión combina voluntad y poder material.',
+                    explanation: 'La posesión requiere animus (voluntad de dueño) y corpus (tenencia material); no exige necesariamente inscripción registral.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Buena y mala fe en la posesión',
+                    title: 'Diferencia conceptual',
+                    instruction: 'Explicá cómo se distingue la posesión de buena fe de la posesión de mala fe.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots =['posesi', 'buen', 'fe', 'poseedor', 'cre', 'legitim', 'dueñ', 'mal', 'conocimient', 'pose', 'derech'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    },
+                    tutor: 'Analizá si el poseedor cree legítimamente ser propietario o sabe que no lo es.',
+                    explanation: 'La posesión es de buena fe cuando el poseedor cree legítimamente ser dueño; es de mala fe cuando tiene conocimiento de que no posee derecho.'
+                },
+                {
+                    type: 'blanks',
+                    badge: 'Atributos del dominio',
+                    title: 'Facultades esenciales',
+                    instruction: 'Completar la frase<br><br>El dominio se compone de tres facultades: usar, ______ y disponer.',
+                    blanks:['gozar'],
+                    tutor: 'Recordá el ius utendi, ius fruendi e ius abutendi.',
+                    explanation: 'El dominio comprende usar, gozar y disponer, facultades que permiten ejercer poder pleno sobre la cosa.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Copropiedad y cuota ideal',
+                    title: 'Concepto de indivisión',
+                    instruction: 'Explicá qué significa que un condómino tenga una cuota ideal e indivisa.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots =['cuot', 'ideal', 'represent', 'participaci', 'abstract', 'sobr', 'tod', 'sin', 'divisi', 'fisic', 'inmuebl', 'copropiedad'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    },
+                    tutor: 'Pensá si esa cuota corresponde a una parte física específica del bien.',
+                    explanation: 'La cuota ideal representa una participación abstracta sobre el todo, sin división física del inmueble en la copropiedad.'
+                },
+                {
+                    type: 'checklist',
+                    badge: 'Obligaciones en propiedad horizontal',
+                    title: 'Responsabilidades comunes',
+                    instruction: 'Identificá obligaciones propias de los copropietarios respecto a partes comunes.',
+                    items:[
+                        { text: 'Modificar libremente áreas comunes', correct: false },
+                        { text: 'Contribuir a expensas comunes', correct: true },
+                        { text: 'Usar áreas comunes de forma exclusiva', correct: false },
+                        { text: 'Respetar reglamento interno', correct: true }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Pensá en conservación y convivencia.',
+                    explanation: 'Los copropietarios deben contribuir a expensas comunes y respetar el reglamento para garantizar conservación y convivencia.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Usufructo y nuda propiedad',
+                    title: 'División del dominio',
+                    instruction: 'Explicá qué ocurre con el dominio cuando se constituye un usufructo.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots =['constitu', 'usufruct', 'propietari', 'conserv', 'nud', 'propiedad', 'mientr', 'usufructuari', 'ejerc', 'uso', 'goc', 'bien'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    },
+                    tutor: 'Analizá quién conserva la titularidad y quién ejerce el uso y goce.',
+                    explanation: 'Al constituirse usufructo, el propietario conserva la nuda propiedad mientras el usufructuario ejerce uso y goce del bien.'
+                },
+                {
+                    type: 'traffic',
+                    badge: 'Garantías reales',
+                    title: 'Prenda, hipoteca y fideicomiso',
+                    instruction: 'Marcá las afirmaciones correctas sobre garantías reales.',
+                    items:[
+                        { text: 'La hipoteca implica entrega física del inmueble al acreedor.', color: 'red' },
+                        { text: 'El fideicomiso implica transferencia del bien al fiduciario para un fin determinado.', color: 'green' },
+                        { text: 'La prenda se constituye sobre bienes inmuebles.', color: 'red' },
+                        { text: 'La hipoteca recae exclusivamente sobre bienes inmuebles.', color: 'green' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Analizá qué tipo de bien garantiza cada figura y quién conserva la posesión.',
+                    explanation: 'La hipoteca garantiza deudas con inmuebles sin entrega, la prenda recae sobre muebles y el fideicomiso transfiere bienes al fiduciario con finalidad específica.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Seguridad jurídica inmobiliaria',
+                    title: 'Función del Registro',
+                    instruction: 'Explicá por qué la inscripción registral es fundamental para la seguridad jurídica en operaciones inmobiliarias.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots =['inscripci', 'otorg', 'publicidad', 'segur', 'juridic', 'permit', 'verific', 'titular', 'evit', 'conflict', 'inmuebl'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    },
+                    tutor: 'Pensá en cómo se evita la doble venta o conflictos sobre titularidad.',
+                    explanation: 'La inscripción otorga publicidad y seguridad jurídica, permitiendo verificar titularidad y evitar conflictos sobre el inmueble.'
+                }
+            ],
+            analisis:[
+                {
+                    type: 'text',
+                    badge: 'Seguridad jurídica y derechos reales',
+                    title: 'Riesgo en ausencia de inscripción',
+                    instruction: 'Analizá qué consecuencias podrían generarse si un derecho real sobre un inmueble no se inscribe en el Registro correspondiente.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots =['sin', 'inscripci', 'oponibil', 'frent', 'tercer', 'debilit', 'segur', 'juridic', 'expon', 'titular', 'conflict', 'inmuebl'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    },
+                    tutor: 'Pensá qué sucede frente a un comprador posterior.',
+                    explanation: 'Sin inscripción no hay oponibilidad frente a terceros, lo que debilita la seguridad jurídica y expone al titular a conflictos sobre el inmueble.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Posesión y usucapión',
+                    title: 'Requisitos para adquirir dominio',
+                    instruction: 'Explicá por qué no toda ocupación de un inmueble permite adquirirlo por usucapión.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots =['sol', 'posesi', 'animus', 'public', 'pacific', 'plaz', 'legal', 'permit', 'usucapi', 'mer', 'ocupaci', 'gener', 'domini'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    },
+                    tutor: 'Recordá los requisitos de continuidad y buena fe.',
+                    explanation: 'Solo la posesión con animus, pública, pacífica y por el plazo legal permite usucapión; la mera ocupación no genera dominio.'
+                },
+                {
+                    type: 'checklist',
+                    badge: 'Dominio y límites legales',
+                    title: 'Restricciones al ius abutendi',
+                    instruction: 'Seleccioná situaciones donde el derecho de disponer puede estar legalmente limitado.',
+                    items:[
+                        { text: 'Propiedad libre sin cargas', correct: false },
+                        { text: 'Patrimonio protegido', correct: true },
+                        { text: 'Bien ganancial sin consentimiento', correct: true },
+                        { text: 'Existencia de usufructo', correct: true }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Pensá en casos donde la ley exige autorización.',
+                    explanation: 'El ius abutendi puede limitarse por usufructo, régimen ganancial o patrimonio protegido, ya que el dominio debe ejercerse dentro de límites legales.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Copropiedad y toma de decisiones',
+                    title: 'Mayoría y unanimidad',
+                    instruction: 'Fundamentá por qué ciertos actos en copropiedad requieren unanimidad y no solo mayoría.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots =['act', 'disposici', 'afect', 'domini', 'comun', 'requier', 'unanimidad', 'proteg', 'cuot', 'ideal', 'copropietari'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    },
+                    tutor: 'Diferenciá actos de administración y actos de disposición.',
+                    explanation: 'Los actos de disposición afectan el dominio común, por lo que requieren unanimidad para proteger la cuota ideal de cada copropietario.'
+                },
+                {
+                    type: 'blanks',
+                    badge: 'Responsabilidad en partes comunes',
+                    title: 'Expensas y coeficiente',
+                    instruction: 'Completar la frase<br><br>El pago de expensas comunes se determina según el ______ de copropiedad establecido en la planilla correspondiente.',
+                    blanks: ['coeficiente'],
+                    tutor: 'Recordá cómo se calcula la participación en gastos comunes.',
+                    explanation: 'Las expensas se distribuyen según el coeficiente de copropiedad, garantizando proporcionalidad y equidad entre copropietarios.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Usufructo y valor comercial',
+                    title: 'Impacto en la venta',
+                    instruction: 'Analizá cómo afecta un usufructo vigente al valor o comercialización de un inmueble.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots =['usufruct', 'reduc', 'liquid', 'inmuebl', 'comprador', 'adquier', 'sol', 'nud', 'propiedad', 'sin', 'uso', 'inmediat'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    },
+                    tutor: 'Pensá si el comprador puede ocupar libremente el bien.',
+                    explanation: 'Un usufructo reduce la liquidez del inmueble, ya que el comprador adquiere solo la nuda propiedad sin uso inmediato.'
+                },
+                {
+                    type: 'checklist',
+                    badge: 'Derecho de habitación',
+                    title: 'Límites del beneficiario',
+                    instruction: 'Identificá características propias del derecho de habitación.',
+                    items:[
+                        { text: 'Solo recae sobre vivienda', correct: true },
+                        { text: 'Permite arrendar la vivienda', correct: false },
+                        { text: 'Es personalísimo', correct: true },
+                        { text: 'Es intransferible', correct: true }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Recordá su carácter estrictamente personal.',
+                    explanation: 'El derecho de habitación es personalísimo, intransferible y solo recae sobre vivienda, sin posibilidad de arrendamiento.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Hipoteca y riesgo crediticio',
+                    title: 'Función económica',
+                    instruction: 'Explicá por qué la hipoteca facilita el acceso al crédito en el mercado inmobiliario.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots =['hipotec', 'brind', 'garanti', 'real', 'inmuebl', 'reduc', 'riesg', 'acreedor', 'facilit', 'otorgamient', 'credit'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    },
+                    tutor: 'Pensá en la seguridad que obtiene el acreedor.',
+                    explanation: 'La hipoteca brinda garantía real sobre un inmueble, reduciendo el riesgo del acreedor y facilitando el otorgamiento de crédito.'
+                },
+                {
+                    type: 'traffic',
+                    badge: 'Fideicomiso inmobiliario',
+                    title: 'Separación patrimonial',
+                    instruction: 'Marcá las afirmaciones correctas sobre el fideicomiso aplicado a desarrollos inmobiliarios.',
+                    items:[
+                        { text: 'El fideicomiso elimina toda necesidad de inscripción registral.', color: 'red' },
+                        { text: 'Los bienes del fideicomiso se separan del patrimonio personal del fiduciante.', color: 'green' },
+                        { text: 'El fiduciario puede usar los bienes libremente sin límites contractuales.', color: 'red' },
+                        { text: 'El fideicomiso brinda mayor seguridad jurídica a los compradores.', color: 'green' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Analizá la finalidad específica y la separación patrimonial.',
+                    explanation: 'El fideicomiso implica separación patrimonial y finalidad específica, otorgando seguridad jurídica bajo control formal e inscripción cuando corresponde.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Garantías reales comparadas',
+                    title: 'Elección estratégica',
+                    instruction: 'Fundamentá en qué situación sería más conveniente constituir un fideicomiso en lugar de una hipoteca.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots =['fideicomis', 'convenient', 'proyect', 'complej', 'financiamient', 'permit', 'mayor', 'control', 'separaci', 'patrimonial', 'gestion', 'especific', 'fond'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    },
+                    tutor: 'Pensá en proyectos inmobiliarios complejos.',
+                    explanation: 'El fideicomiso es más conveniente en proyectos complejos de financiamiento, ya que permite mayor control, separación patrimonial y gestión específica de fondos.'
+                }
+            ],
+            escenarios:[
+                {
+                    type: 'text',
+                    badge: 'Posesión y conflicto de ocupación',
+                    title: 'Evaluación de requisitos',
+                    instruction: 'Una persona ocupa un inmueble desde hace 3 años, lo mantiene cercado y paga impuestos municipales, pero reconoce que el propietario vive en el extranjero. Analizá si puede iniciar usucapión en este momento.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots =['inici', 'usucapi', 'aunqu', 'exist', 'posesi', 'animus', 'cumpl', 'plaz', 'legal', 'requerid', 'adquir', 'domini'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    },
+                    tutor: 'Recordá los plazos legales y el requisito de posesión prolongada.',
+                    explanation: 'No puede iniciar usucapión aún, porque aunque exista posesión con animus, no se cumple el plazo legal requerido para adquirir dominio.'
+                },
+                {
+                    type: 'traffic',
+                    badge: 'Copropiedad ordinaria',
+                    title: 'Actos de administración y disposición',
+                    instruction: 'Marcá las conductas jurídicamente correctas en una copropiedad ordinaria.',
+                    items:[
+                        { text: 'Un condómino puede dividir físicamente el inmueble sin acuerdo.', color: 'red' },
+                        { text: 'Un condómino puede vender la totalidad del inmueble sin consentimiento.', color: 'red' },
+                        { text: 'Cada condómino puede disponer de su cuota ideal.', color: 'green' },
+                        { text: 'Para hipotecar la totalidad del bien se requiere unanimidad.', color: 'green' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Diferenciá cuota ideal de parte física del inmueble.',
+                    explanation: 'En copropiedad, cada titular dispone de su cuota ideal, pero actos sobre el todo requieren unanimidad.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Dominio limitado',
+                    title: 'Efecto del usufructo',
+                    instruction: 'Un propietario dona un inmueble a su hijo, reservándose usufructo vitalicio. Explicá qué derechos conserva cada uno.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots =['padr', 'conserv', 'uso', 'goc', 'usufructuari', 'hij', 'adquier', 'nud', 'propiedad', 'sin', 'mientr', 'dur', 'usufruct'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    },
+                    tutor: 'Analizá quién puede habitar o alquilar el inmueble.',
+                    explanation: 'El padre conserva uso y goce como usufructuario; el hijo adquiere la nuda propiedad sin uso mientras dure el usufructo.'
+                },
+                {
+                    type: 'checklist',
+                    badge: 'Administración de partes comunes',
+                    title: 'Responsabilidades ante daños',
+                    instruction: 'Identificá responsabilidades del consorcio ante daños causados por partes comunes en mal estado.',
+                    items:[
+                        { text: 'Ignorar reclamos hasta asamblea anual', correct: false },
+                        { text: 'Responder civilmente por daños', correct: true },
+                        { text: 'Eximir a todos los copropietarios', correct: false },
+                        { text: 'Mantener y conservar áreas comunes', correct: true }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Recordá la obligación solidaria en áreas comunes.',
+                    explanation: 'El consorcio debe conservar áreas comunes y responder civilmente por daños derivados de su mal estado.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Derecho de habitación',
+                    title: 'Límites de uso',
+                    instruction: 'Una persona con derecho de habitación decide alquilar la vivienda a un tercero. Analizá si la conducta es válida.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots =['valid', 'derech', 'habitaci', 'intransferibl', 'sol', 'permit', 'uso', 'exclusiv', 'beneficiari', 'famili'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    },
+                    tutor: 'Considerá el carácter personalísimo del derecho.',
+                    explanation: 'No es válida, porque el derecho de habitación es intransferible y solo permite uso exclusivo del beneficiario y su familia.'
+                },
+                {
+                    type: 'traffic',
+                    badge: 'Hipoteca en compraventa',
+                    title: 'Efectos frente a terceros',
+                    instruction: 'Marcá afirmaciones correctas sobre venta de inmueble hipotecado.',
+                    items:[
+                        { text: 'La hipoteca desaparece automáticamente con la venta.', color: 'red' },
+                        { text: 'Un inmueble hipotecado puede venderse.', color: 'green' },
+                        { text: 'La hipoteca implica entrega física del inmueble al banco.', color: 'red' },
+                        { text: 'El comprador debe conocer la existencia de la hipoteca inscrita.', color: 'green' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Pensá en inscripción y publicidad registral.',
+                    explanation: 'La hipoteca no impide la venta, pero subsiste hasta su cancelación e inscripción correspondiente.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Servidumbre predial',
+                    title: 'Predio dominante y sirviente',
+                    instruction: 'Un inmueble no tiene salida a la vía pública. Explicá qué solución jurídica corresponde.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots =['correspond', 'constitu', 'servidumbr', 'paso', 'indemnizaci', 'predi', 'sirvient', 'respet', 'uso', 'razonabl'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    },
+                    tutor: 'Recordá el caso de encierro legal.',
+                    explanation: 'Corresponde constituir servidumbre de paso, con indemnización al predio sirviente y respeto al uso razonable.'
+                },
+                {
+                    type: 'checklist',
+                    badge: 'Fideicomiso inmobiliario',
+                    title: 'Separación patrimonial',
+                    instruction: 'Identificá características propias del fideicomiso aplicado a desarrollos inmobiliarios.',
+                    items:[
+                        { text: 'Uso libre por el fiduciario', correct: false },
+                        { text: 'Separación patrimonial', correct: true },
+                        { text: 'Contrato formal', correct: true },
+                        { text: 'Fin específico', correct: true }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Pensá en control y finalidad del proyecto.',
+                    explanation: 'El fideicomiso implica contrato formal, finalidad específica y separación patrimonial para proteger el proyecto.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Prenda en contexto inmobiliario',
+                    title: 'Garantía indirecta',
+                    instruction: 'Una constructora ofrece maquinaria como garantía para financiar una obra. Explicá qué tipo de garantía constituye.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots =['constitu', 'prend', 'garanti', 'recae', 'bien', 'muebl', 'afectad', 'cumplimient', 'deud'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    },
+                    tutor: 'Analizá si el bien es mueble o inmueble.',
+                    explanation: 'Constituye prenda, ya que la garantía recae sobre bienes muebles afectados al cumplimiento de la deuda.'
+                },
+                {
+                    type: 'traffic',
+                    badge: 'Escritura en fideicomiso con banco',
+                    title: 'Liberación de lote',
+                    instruction: 'Marcá afirmaciones correctas sobre la escrituración de un lote afectado a garantía bancaria dentro de un fideicomiso.',
+                    items:[
+                        { text: 'La escritura puede realizarse sin liberar la garantía bancaria.', color: 'red' },
+                        { text: 'El lote puede escriturarse solo cuando se cancela la parte proporcional al banco.', color: 'green' },
+                        { text: 'La garantía desaparece automáticamente con el pago de una cuota inicial.', color: 'red' },
+                        { text: 'El banco debe emitir liberación parcial para transferir el título.', color: 'green' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Analizá el vínculo entre cancelación proporcional y liberación registral.',
+                    explanation: 'En fideicomiso con crédito bancario, cada lote se escriturará solo tras cancelación proporcional y liberación formal de la garantía.'
+                }
+            ],
+            practica:[
+                {
+                    type: 'checklist',
+                    badge: 'Verificación previa a compraventa',
+                    title: 'Control registral del inmueble',
+                    instruction: 'Seleccioná las verificaciones indispensables antes de concretar una operación inmobiliaria.',
+                    items:[
+                        { text: 'Verificar existencia de hipoteca o usufructo', correct: true },
+                        { text: 'Ignorar gravámenes si el vendedor es conocido', correct: false },
+                        { text: 'Consultar titularidad en el Registro', correct: true },
+                        { text: 'Confirmar situación de servidumbres', correct: true }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Pensá en publicidad registral y seguridad jurídica.',
+                    explanation: 'Antes de vender o comprar se debe verificar inscripción, gravámenes y servidumbres para garantizar seguridad jurídica y evitar conflictos posteriores.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Actuación ante ocupación irregular',
+                    title: 'Defensa posesoria',
+                    instruction: 'Un propietario detecta que su inmueble fue ocupado sin autorización. Explicá qué herramienta jurídica corresponde aplicar.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots =['correspond', 'inici', 'acci', 'posesori', 'interdict', 'recobr', 'ant', 'despoj', 'proteg', 'posesi', 'restitu', 'inmuebl'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    },
+                    tutor: 'Recordá las acciones para proteger la posesión frente a perturbaciones.',
+                    explanation: 'Corresponde iniciar acción posesoria, como interdicto de recobrar ante despojo, para proteger la posesión y restituir el inmueble.'
+                },
+                {
+                    type: 'blanks',
+                    badge: 'Dominio pleno',
+                    title: 'Facultades esenciales',
+                    instruction: 'Completar la frase<br><br>El propietario que ejerce uso, goce y disposición tiene ______ dominio.',
+                    blanks:['pleno'],
+                    tutor: 'Recordá qué sucede cuando no existe usufructo ni limitación.',
+                    explanation: 'Cuando una persona ejerce uso, goce y disposición sin limitaciones, posee pleno dominio sobre el inmueble.'
+                },
+                {
+                    type: 'traffic',
+                    badge: 'Responsabilidad en propiedad horizontal',
+                    title: 'Expensas y mantenimiento',
+                    instruction: 'Marcá las afirmaciones correctas sobre obligaciones en propiedad horizontal.',
+                    items:[
+                        { text: 'Un copropietario puede dejar de pagar expensas si no está conforme con el administrador.', color: 'red' },
+                        { text: 'Las áreas comunes deben mantenerse en buen estado.', color: 'green' },
+                        { text: 'El reglamento interno carece de valor jurídico.', color: 'red' },
+                        { text: 'El pago de expensas es obligatorio para todos los copropietarios.', color: 'green' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Analizá la obligatoriedad legal de las expensas y el reglamento.',
+                    explanation: 'En propiedad horizontal, las expensas y el mantenimiento son obligatorios, y el reglamento rige la convivencia y administración.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Constitución de hipoteca',
+                    title: 'Requisitos formales',
+                    instruction: 'Enumerá los requisitos indispensables para constituir válidamente una hipoteca.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots =['hipotec', 'requier', 'escritur', 'public', 'determinaci', 'inmuebl', 'posterior', 'inscripci', 'registral', 'ten', 'validez', 'frent', 'tercer'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    },
+                    tutor: 'Pensá en formalidad e inscripción registral.',
+                    explanation: 'La hipoteca requiere escritura pública, determinación del inmueble y posterior inscripción registral para tener validez frente a terceros.'
+                },
+                {
+                    type: 'checklist',
+                    badge: 'Usufructuario',
+                    title: 'Obligaciones durante la vigencia',
+                    instruction: 'Identificá obligaciones propias del usufructuario.',
+                    items:[
+                        { text: 'Destruir el inmueble si lo desea', correct: false },
+                        { text: 'Pagar reparaciones ordinarias', correct: true },
+                        { text: 'Conservar el bien', correct: true },
+                        { text: 'Restituir el bien al finalizar', correct: true }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Recordá que no puede alterar la sustancia del bien.',
+                    explanation: 'El usufructuario debe conservar el bien, afrontar gastos ordinarios y restituirlo al extinguirse el usufructo.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Prenda con o sin desplazamiento',
+                    title: 'Diferencia operativa',
+                    instruction: 'Explicá la diferencia práctica entre prenda con desplazamiento y sin desplazamiento.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots =['prend', 'desplazamient', 'acreedor', 'retien', 'bien', 'sin', 'deudor', 'conserv', 'inscrib', 'registr'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    },
+                    tutor: 'Analizá quién conserva la tenencia del bien.',
+                    explanation: 'En la prenda con desplazamiento el acreedor retiene el bien; sin desplazamiento el deudor lo conserva pero se inscribe en el registro.'
+                },
+                {
+                    type: 'traffic',
+                    badge: 'Fideicomiso inmobiliario',
+                    title: 'Flujo de fondos y control',
+                    instruction: 'Marcá las afirmaciones correctas sobre administración de fondos en fideicomiso.',
+                    items:[
+                        { text: 'El fiduciante mantiene control absoluto sobre el dinero transferido.', color: 'red' },
+                        { text: 'El fiduciario administra los fondos solo para el fin pactado.', color: 'green' },
+                        { text: 'Los bienes del fideicomiso pueden mezclarse con bienes personales del fiduciario.', color: 'red' },
+                        { text: 'El fideicomiso genera separación patrimonial.', color: 'green' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Pensá en finalidad específica y separación patrimonial.',
+                    explanation: 'En el fideicomiso los bienes se separan del patrimonio personal y el fiduciario administra fondos según el fin específico pactado.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Servidumbre de paso',
+                    title: 'Indemnización al predio sirviente',
+                    instruction: 'Explicá por qué corresponde indemnización cuando se constituye servidumbre legal de paso.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots =['servidumbr', 'paso', 'impon', 'carg', 'predi', 'sirvient', 'correspond', 'indemnizaci', 'propietari', 'afectad'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    },
+                    tutor: 'Considerá el beneficio para un predio y la carga para otro.',
+                    explanation: 'La servidumbre de paso impone carga al predio sirviente, por lo que corresponde indemnización al propietario afectado.'
+                },
+                {
+                    type: 'checklist',
+                    badge: 'Elección de garantía adecuada',
+                    title: 'Diferenciación práctica',
+                    instruction: 'Seleccioná afirmaciones correctas sobre prenda, hipoteca y fideicomiso.',
+                    items:[
+                        { text: 'La hipoteca implica entrega física del inmueble', correct: false },
+                        { text: 'La prenda recae sobre bienes muebles', correct: true },
+                        { text: 'El fideicomiso puede aplicarse a proyectos inmobiliarios', correct: true },
+                        { text: 'La hipoteca requiere inscripción registral', correct: true }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Diferenciá objeto y formalidad de cada garantía.',
+                    explanation: 'La prenda recae sobre muebles, la hipoteca exige inscripción y el fideicomiso permite estructurar proyectos con separación patrimonial.'
+                }
+            ]
+        };
+
+        let currentModule = '';
+        let currentIndex = 0;
+        let attemptCount = 0;
+        let lastAudioModule = null;
+
+        // ===== MAPEO DE MÓDULOS A AUDIOS =====
+        const moduloAudioMap = {
+            'sintesis': 'mensaje1',
+            'analisis': 'mensaje2',
+            'escenarios': 'mensaje3',
+            'practica': 'mensaje4'
+        };
+
+        function startModule(id) {
+            playSound('click');
+            currentModule = id;
+            currentIndex = 0;
+            attemptCount = 0;
+            lastAudioModule = id;
+
+            // Reproducir el audio del módulo correspondiente
+            const audioKey = moduloAudioMap[id];
+            if (audioKey) {
+                playAudio(audioKey);
+            }
+
+            document.getElementById('selectionScreen').style.display = 'none';
+            document.getElementById('activityScreen').classList.add('active');
+
+            setTimeout(loadActivity, 300);
+        }
+
+        function loadActivity() {
+            attemptCount = 0;
+
+            if (currentIndex >= modules[currentModule].length) {
+                // Reproducir "lolograste.mp3" al terminar TODAS las preguntas
+                playAudio('lolograste');
+                playSound('success');
+                alert('¡Excelente! Completaste este bloque.');
+                setTimeout(() => {
+                    location.reload();
+                }, 2000);
+                return;
+            }
+
+            const data = modules[currentModule][currentIndex];
+            const container = document.getElementById('activityContainer');
+
+            const msg = `Pregunta ${currentIndex + 1} de ${modules[currentModule].length}: ${data.tutor}`;
+            document.getElementById('tutorMessage').innerText = msg;
+
+            let html = `<span class="act-badge">${data.badge}</span>
+                        <h2 class="act-title">${data.title}</h2>
+                        <p class="act-instruction">${data.instruction}</p>`;
+
+            if (data.type === 'text') {
+                html += `<textarea id="txtInput" class="student-input" placeholder="Escribe tu respuesta con tus palabras..."></textarea>`;
+            } else if (data.type === 'blanks') {
+                html += `<div style="font-size:1.2rem; line-height:2.5;">`;
+                data.blanks.forEach((b, i) => {
+                    html += `${i + 1}. <input type="text" class="fill-input" data-ans="${b}"> <br>`;
+                });
+                html += `</div>`;
+            } else if (data.type === 'traffic') {
+                data.items.forEach((item, i) => {
+                    html += `<div class="traffic-row" id="row-${i}">
+                                <span>${item.text}</span>
+                                <div style="display:flex; gap:10px;">
+                                    <div class="traffic-btn bg-green" onclick="selTraffic(${i}, 'green')"></div>
+                                    <div class="traffic-btn bg-yellow" onclick="selTraffic(${i}, 'yellow')"></div>
+                                    <div class="traffic-btn bg-red" onclick="selTraffic(${i}, 'red')"></div>
+                                </div>
+                            </div>`;
+                });
+            } else if (data.type === 'checklist') {
+                data.items.forEach((item) => {
+                    html += `<div class="checklist-item" onclick="toggleCheck(this)" data-correct="${item.correct}">
+                                <div class="check-box"></div>
+                                <span>${item.text}</span>
+                            </div>`;
+                });
+            }
+
+            html += `<div id="feedback" class="feedback-area"></div>
+                     <button id="btnCheck" class="btn-action" onclick="validate()">Verificar respuesta</button>
+                     <button class="btn-action btn-back" onclick="location.reload()">Salir al menú</button>`;
+
+            container.innerHTML = html;
+            wireUiSounds();
+        }
+
+        let trafficAns = {};
+
+        function selTraffic(idx, color) {
+            trafficAns[idx] = color;
+            const row = document.getElementById(`row-${idx}`);
+            row.querySelectorAll('.traffic-btn').forEach(b => b.classList.remove('active'));
+            row.querySelector(`.bg-${color}`).classList.add('active');
+            playSound('click');
+        }
+
+        function toggleCheck(el) {
+            el.classList.toggle('selected');
+            el.querySelector('.check-box').innerText = el.classList.contains('selected') ? '✓' : '';
+
+            if (el.classList.contains('selected')) {
+                el.style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.background = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.color = 'white';
+            } else {
+                el.style.borderColor = 'transparent';
+                el.querySelector('.check-box').style.background = 'transparent';
+                el.querySelector('.check-box').style.borderColor = '#ccc';
+            }
+
+            playSound('click');
+        }
+
+        function validate() {
+            const data = modules[currentModule][currentIndex];
+            const feedback = document.getElementById('feedback');
+            let isCorrect = false;
+
+            if (data.type === 'text') {
+                const val = document.getElementById('txtInput').value;
+                isCorrect = data.validation(val);
+            } else if (data.type === 'blanks') {
+                const inputs = document.querySelectorAll('.fill-input');
+                let hits = 0;
+                inputs.forEach(inp => {
+                    const v = normalizar(inp.value);
+                    const ans = normalizar(inp.dataset.ans);
+                    if (v.length > 1 && ans.startsWith(v.slice(0, Math.max(2, Math.min(v.length, ans.length))))) hits++;
+                });
+                isCorrect = (hits === data.blanks.length);
+            } else if (data.type === 'traffic') {
+                let hits = 0;
+                data.items.forEach((item, i) => { if (trafficAns[i] === item.color) hits++; });
+                isCorrect = (hits === data.items.length);
+            } else if (data.type === 'checklist') {
+                let correct = true;
+                document.querySelectorAll('.checklist-item').forEach(item => {
+                    const sel = item.classList.contains('selected');
+                    const should = item.dataset.correct === 'true';
+                    if (sel !== should) correct = false;
+                });
+                isCorrect = correct;
+            }
+
+            feedback.style.display = 'block';
+
+            if (isCorrect) {
+                playAudio('correcto');
+                playSound('success');
+                feedback.className = 'feedback-area feedback-success';
+                feedback.innerHTML = `<strong>¡Muy bien!</strong><br>${data.explanation}`;
+                document.getElementById('btnCheck').innerText = 'Siguiente pregunta →';
+                document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+            } else {
+                attemptCount++;
+
+                if (attemptCount < 2) {
+                    playAudio('error1');
+                    feedback.className = 'feedback-area feedback-retry';
+                    feedback.innerHTML = `<strong>Buen intento.</strong> Revisá tu respuesta. Pista: ${data.tutor}`;
+                } else {
+                    playAudio('error2');
+                    feedback.className = 'feedback-area feedback-fail';
+                    feedback.innerHTML = `<strong>No pasa nada, aprendamos juntos:</strong><br>${data.explanation}`;
+                    document.getElementById('btnCheck').innerText = 'Entendido, continuar →';
+                    document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+                }
+            }
+        }
+
+        function replayTutorMessage() {
+            // Replay del último audio de módulo reproducido
+            if (lastAudioModule) {
+                const audioKey = moduloAudioMap[lastAudioModule];
+                if (audioKey) {
+                    playAudio(audioKey);
+                }
+            }
+        }
+    </script>
+</body>
+</html>
